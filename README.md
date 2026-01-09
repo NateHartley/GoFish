@@ -7,3 +7,6 @@
 3. `python3 -m venv venv`
 4. `source venv/bin/activate`
 5. `pip install -r requirements.txt`
+
+### Run
+`python3 GoFish.py`
