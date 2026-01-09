@@ -1,6 +1,6 @@
 #!/usr/bin/python
 
-import window
+import src.window as window
 
 def main():
     window
