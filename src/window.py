@@ -1,6 +1,6 @@
 import pygame
 from PIL import Image
-import button
+import button, assets
 
 # Init game window
 WINDOW_WIDTH = 1200
@@ -15,13 +15,8 @@ pygame.display.flip()
 clock = pygame.time.Clock()
 clock.tick(60)
 
-# Load menu assets
-play0_img = pygame.image.load('assets/buttons/play0.png').convert_alpha()
-play1_img = pygame.image.load('assets/buttons/play1.png').convert_alpha()
-options0_img = pygame.image.load('assets/buttons/options0.png').convert_alpha()
-options1_img = pygame.image.load('assets/buttons/options1.png').convert_alpha()
-exit0_img = pygame.image.load('assets/buttons/exit0.png').convert_alpha()
-exit1_img = pygame.image.load('assets/buttons/exit1.png').convert_alpha()
+# Load assets
+play0_img, play1_img, options0_img, options1_img, exit0_img, exit1_img = assets.main_menu()
 
 def get_image_size():
     img = Image.open("assets/buttons/play0.png")
