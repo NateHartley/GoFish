@@ -1,32 +1,38 @@
 import pygame
 
 class Button():
-    def __init__(self, x, y, image, scale):
-        width = image.get_width()
-        height = image.get_height()
-        self.image = pygame.transform.scale(image, (int(width*scale), int(height*scale)))
+    def __init__(self, x, y, image1, image2, scale):
+        width = image1.get_width()
+        height = image1.get_height()
+        self.image1 = pygame.transform.scale(image1, (int(width*scale), int(height*scale)))
+        self.image2 = pygame.transform.scale(image2, (int(width*scale), int(height*scale)))
+        self.image = self.image1
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
         self.clicked = False
 
-    def draw(self, window):
-        action = False
+    # Returns true if clicked, false if not
+    def update(self):
         mouse_pos = pygame.mouse.get_pos()
+        mouse_pressed = pygame.mouse.get_pressed()[0]
+        action = False
 
-        # If mouse is over button
+        # Change sprites from not-pressed state to pressed state as long as LMB is pressed on button
         if self.rect.collidepoint(mouse_pos):
+            if mouse_pressed == 1:
+                self.image = self.image2
 
-            # If button is clicked
-            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
-                self.clicked = True
-                print("Clicked!")
-                action = True
-            
-        # If button is not clicked
-        if pygame.mouse.get_pressed()[0] == 0 and self.clicked == True:
+                if not self.clicked:
+                    self.clicked = True
+                    action = True
+            else:
+                self.image = self.image1
+                self.clicked = False
+        else:
+            self.image = self.image1
             self.clicked = False
-            action = False
-
-        window.blit(self.image, (self.rect.x, self.rect.y))
 
         return action
+    
+    def draw(self, surface):
+        surface.blit(self.image, self.rect)

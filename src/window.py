@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-
 import pygame
 from PIL import Image
 import button
@@ -33,12 +31,9 @@ def get_image_size():
 img_width, _ = get_image_size() # Ignore returned hight
 
 # Position buttons on screen
-play0_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 200, play0_img, 0.5)
-play1_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 200, play1_img, 0.5)
-option0_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 400, options0_img, 0.5)
-option1_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 400, options1_img, 0.5)
-exit0_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 600, exit0_img, 0.5)
-exit1_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 600, exit1_img, 0.5)
+play_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 200, play0_img, play1_img, 0.5)
+options_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 400, options0_img, options1_img, 0.5)
+exit_btn = button.Button((WINDOW_WIDTH/2 - img_width/4), 600, exit0_img, exit1_img, 0.5)
 
 # Main game loop - updates 60 times per second (60fps)
 game_running = True
@@ -48,35 +43,20 @@ while game_running:
     # Clears the screen every frame, must be called before drawing assets
     window.fill(background_colour)
 
-    if pygame.mouse.get_pressed()[0] == 0:
-        play_clicked = False
-        option_clicked = False
-        exit_clicked = False
-
-    # If 'Play' button is clicked
-    # Only updates for one frame every second
-    if play0_btn.draw(window):
-        play_clicked = True
+    if play_btn.update():
         print("Play game selected")
 
-    # Displays 'Play' button in pressed state as long as LMB is held down
-    if play_clicked and pygame.mouse.get_pressed()[0] == 1:
-        play1_btn.draw(window)
-        
-    if option0_btn.draw(window):
-        option_clicked = True
+    if options_btn.update():
         print("Options selected")
 
-    if option_clicked and pygame.mouse.get_pressed()[0] == 1:
-        option1_btn.draw(window)
-        
-    if exit0_btn.draw(window):
-        exit_clicked = True
+    if exit_btn.update():
         print("Exit selected")
         game_running = False
 
-    if exit_clicked and pygame.mouse.get_pressed()[0] == 1:
-        exit1_btn.draw(window)
+    # Draw menu buttons
+    play_btn.draw(window)
+    options_btn.draw(window)
+    exit_btn.draw(window)
 
     # Closes game window
     for event in pygame.event.get():
